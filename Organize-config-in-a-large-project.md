@@ -41,7 +41,11 @@ gateway
 
 When an Apigee instance has several environments, the edge.json can get longer. In such cases edge.json can be further broken reflect "env" in Apigee org.
 
-Given below is a sample folder structure that uses env names for organization. (Note: the support for env_edge.json is a proposed feature and the plugin will support it in the future).
+Remember that Apigee config has 3 scopes: org, env, API. Only the "env" scoped config can be broken down into additional files. "org" and "API" config needs to continue in edge.json placed in an appropriate high-level folder. 
+
+There is only one JSON structure for both edge.json and <env>_edge.json. The <env>_edge.json does not contain "orgConfig" and "apiConfig" element.
+
+Given below is a sample folder structure that uses env names from Apigee org. (Note: the support for env_edge.json is a proposed feature and the plugin will support it in the future).
 
 
 ```
