@@ -91,3 +91,8 @@ gateway
 ```
 
 Note: Do not break down edge.json by env if your config is manageable in a single edge.json file. A single file allows easy search and manual verification of the file while keeping the folder structure concise.
+
+The plugin will take a new optional configFile parameter to pick edge.json or <env>_edge.json files.
+```
+mvn install -Ptest -DconfigFile=./config/dev_edge.json
+```
