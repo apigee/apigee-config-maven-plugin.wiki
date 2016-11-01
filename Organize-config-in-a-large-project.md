@@ -48,20 +48,20 @@ Given below is a sample folder structure that uses env names for organization. (
 gateway
 │   └── edge.json               # Global scoped config (Org KVM, API Products etc.,)
 ├── config
-|   ├── dev_edge.json           # dev env config (KVM, Cache, Target server etc.,)
-|   ├── test_edge.json          # test env config (KVM, Cache, Target server etc.,)
-|   ├── uat_edge.json           # uat env config (KVM, Cache, Target server etc.,)
-|   ├── svt_edge.json           # svt config (KVM, Cache, Target server etc.,)
-|   ├── staging_edge.json       # staging env config (KVM, Cache, Target server etc.,)
-│   └── prod_edge.json          # prod env config (KVM, Cache, Target server etc.,)
+|   ├── dev_edge.json           # dev env config (KVM, Cache etc.,)
+|   ├── test_edge.json          # test env config (KVM, Cache etc.,)
+|   ├── uat_edge.json           # uat env config (KVM, Cache etc.,)
+|   ├── svt_edge.json           # svt config (KVM, Cache etc.,)
+|   ├── staging_edge.json       # staging env config (KVM, Cache etc.,)
+│   └── prod_edge.json          # prod env config (KVM, Cache etc.,)
 └── payments                    # Sample project containing a collection of related API proxies
     ├── config
-    |   ├── dev_edge.json       # Project specific dev env config (KVM, Cache, Target server etc.,)
-    |   ├── test_edge.json      # Project specific test env config (KVM, Cache, Target server etc.,)
-    |   ├── uat_edge.json       # Project specific uat env config (KVM, Cache, Target server etc.,)
-    |   ├── svt_edge.json       # Project specific svt env config (KVM, Cache, Target server etc.,)
-    |   ├── staging_edge.json   # Project specific staging env config (KVM, Cache, Target server etc.,)
-    │   └── prod_edge.json      # Project specific prod env config (KVM, Cache, Target server etc.,)
+    |   ├── dev_edge.json       # Project specific dev env config (KVM, Cache etc.,)
+    |   ├── test_edge.json      # Project specific test env config (KVM, Cache etc.,)
+    |   ├── uat_edge.json       # Project specific uat env config (KVM, Cache etc.,)
+    |   ├── svt_edge.json       # Project specific svt env config (KVM, Cache etc.,)
+    |   ├── staging_edge.json   # Project specific staging env config (KVM, Cache etc.,)
+    │   └── prod_edge.json      # Project specific prod env config (KVM, Cache etc.,)
     ├── proxyname1
     │   └── apiproxy
     │       ├── config.json
