@@ -10,7 +10,7 @@ The file structure below reflects this hierarchical relationship (enterprise -> 
 gateway
 ├── config
 │   └── edge.json             # Config that is shared across projects
-└── payments                  # Sample project containing a collection of related API proxies
+└── payments                  # ---- Project ----
     ├── config
     │   └── edge.json         # Config that is shared across proxies in project
     ├── proxyname1
@@ -54,7 +54,7 @@ gateway
 |   ├── svt_edge.json           # svt config (KVM, Cache etc.,)
 |   ├── staging_edge.json       # staging env config (KVM, Cache etc.,)
 │   └── prod_edge.json          # prod env config (KVM, Cache etc.,)
-└── payments                    # Sample project containing a collection of related API proxies
+└── payments                    # ---- Project ----
     ├── config
     |   ├── dev_edge.json       # Project specific dev env config (KVM, Cache etc.,)
     |   ├── test_edge.json      # Project specific test env config (KVM, Cache etc.,)
