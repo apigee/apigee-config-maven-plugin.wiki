@@ -85,3 +85,5 @@ gateway
             │   └── node
             └── targets
 ```
+
+Note: Do not break down edge.json by env if your config is manageable in a single edge.json file. A single file allows easy search and manual verification of the file while keeping the folder structure understandable.
