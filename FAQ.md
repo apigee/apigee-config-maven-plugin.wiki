@@ -1,6 +1,6 @@
 # FAQ
 
-### How to use a proxy
+### How to use a proxy with the plugin
 
 Use Java System properties to enable proxy.
 ```
