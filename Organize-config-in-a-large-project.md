@@ -2,7 +2,7 @@
 
 Apigee Config like KVM, Cache, target servers etc., is better managed when it is automated and tracked in source control repository. Config needs to live close to the corresponding API, but with large projects config is typically shared between multiple API proxies.
 
-API proxies can be usually grouped into "projects" or "features" that directly reflect the project, team or business structure in an enterprise. You can also find that config is shared within the proxies in a "project".
+API proxies can be usually grouped into "projects" that directly reflect the project, team or business structure in an enterprise. You can also find that config is shared within the proxies in a "project".
 
 The file structure below reflects this hierarchical relationship (enterprise -> projects -> API proxies) 
 
@@ -39,60 +39,92 @@ gateway
 
 ### Further organization for even larger config files
 
-When an Apigee instance has several environments, the edge.json can get longer. In such cases edge.json can be further broken reflect "env" in Apigee org.
-
-Remember that Apigee config has 3 scopes: org, env, API. Only the "env" scoped config can be broken down into additional files. "org" and "API" config needs to continue in edge.json placed in an appropriate high-level folder. 
-
-There is only one JSON structure for both edge.json and <env>_edge.json. The <env>_edge.json does not contain "orgConfig" and "apiConfig" element.
+When an Apigee instance has several environments, the edge.json can get longer. In such cases edge.json can be further broken down to individual files for each config type. This feature is available from release 1.1.3.
 
 Given below is a sample folder structure that uses env names from Apigee org. (Note: the support for env_edge.json is a proposed feature and the plugin will support it in the future).
 
-
 ```
 gateway
-│   └── edge.json               # Global scoped config (Org KVM, API Products etc.,)
-├── config
-|   ├── dev_edge.json           # dev env config (KVM, Cache etc.,)
-|   ├── test_edge.json          # test env config (KVM, Cache etc.,)
-|   ├── uat_edge.json           # uat env config (KVM, Cache etc.,)
-|   ├── svt_edge.json           # svt config (KVM, Cache etc.,)
-|   ├── staging_edge.json       # staging env config (KVM, Cache etc.,)
-│   └── prod_edge.json          # prod env config (KVM, Cache etc.,)
-└── payments                    # ---- Project ----
-    ├── config
-    |   ├── dev_edge.json       # Project specific dev env config (KVM, Cache etc.,)
-    |   ├── test_edge.json      # Project specific test env config (KVM, Cache etc.,)
-    |   ├── uat_edge.json       # Project specific uat env config (KVM, Cache etc.,)
-    |   ├── svt_edge.json       # Project specific svt env config (KVM, Cache etc.,)
-    |   ├── staging_edge.json   # Project specific staging env config (KVM, Cache etc.,)
-    │   └── prod_edge.json      # Project specific prod env config (KVM, Cache etc.,)
-    ├── proxyname1
-    │   └── apiproxy
-    │       ├── config.json
-    │       ├── policies
-    │       ├── proxies
-    │       ├── proxyname1.xml
-    │       ├── resources
-    │       │   ├── java
-    │       │   ├── jsc
-    │       │   └── node
-    │       └── targets
-    └── proxyname2
-        └── apiproxy
-            ├── config.json
-            ├── policies
-            ├── proxies
-            ├── proxyname2.xml
-            ├── resources
-            │   ├── java
-            │   ├── jsc
-            │   └── node
-            └── targets
+├── api-project-1                    # ---- Project 1 ----
+│   ├── api-1                        # ----  APIs   ----
+│   │   └── apiproxy
+│   │       ├── config.json
+│   │       ├── policies
+│   │       ├── proxies
+│   │       ├── proxyname1.xml
+│   │       ├── resources
+│   │       │   ├── java
+│   │       │   ├── jsc
+│   │       │   └── node
+│   │       └── targets
+│   ├── api-2
+│   │   └── apiproxy
+│   │       ├── config.json
+│   │       ├── policies
+│   │       ├── proxies
+│   │       ├── proxyname2.xml
+│   │       ├── resources
+│   │       │   ├── java
+│   │       │   ├── jsc
+│   │       │   └── node
+│   │       └── targets
+│   └── resources                    # ---- Project config ----
+│       └── edge
+│           ├── org
+│           │   ├── apiProducts.json
+│           │   ├── developerApps.json
+│           │   ├── developers.json
+│           │   ├── kvms.json
+│           │   └── maskconfigs.json
+│           ├── env
+│           │   ├── test
+│           │   │   ├── caches.json
+│           │   │   ├── kvms.json
+│           │   │   └── targetServers.json
+│           │   └── prod
+│           │       ├── caches.json
+│           │       ├── kvms.json
+│           │       └── targetServers.json
+│           └── api
+│               ├── api-1
+│               │   ├── caches.json
+│               │   └── maskconfigs.json
+│               └── api-2
+│                   ├── caches.json
+│                   └── maskconfigs.json
+└── api-project-2                   # ---- Project 2 ----
+    ├── api-1
+    │   └──...
+    ├── api-2
+    │   └──...
+    └── resources
+        └── edge
+            ├── org
+            │   ├── apiProducts.json
+            │   ├── developerApps.json
+            │   ├── developers.json
+            │   ├── kvms.json
+            │   └── maskconfigs.json
+            ├── env
+            │   ├── test
+            │   │   ├── caches.json
+            │   │   ├── kvms.json
+            │   │   └── targetServers.json
+            │   └── prod
+            │       ├── caches.json
+            │       ├── kvms.json
+            │       └── targetServers.json
+            └── api
+                ├── api-1
+                │   ├── caches.json
+                │   └── maskconfigs.json
+                └── api-2
+                    ├── caches.json
+                    └── maskconfigs.json
+
 ```
 
-Note: Do not break down edge.json by env if your config is manageable in a single edge.json file. A single file allows easy search and manual verification of the file while keeping the folder structure concise.
-
-The plugin will take a new optional configFile parameter to pick edge.json or <env>_edge.json files.
+The plugin takes a new optional apigee.config.dir parameter to pick config files under resources/edge structure above. To support multiple orgs clone the "edge" dir under resources and name as "edge_<org>".
 ```
-mvn install -Ptest -DconfigFile=./config/dev_edge.json
+mvn install -Ptest -Dapigee.config.dir=resources/edge
 ```
