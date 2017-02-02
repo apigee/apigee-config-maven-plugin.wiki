@@ -8,10 +8,10 @@ The file structure below reflects this hierarchical relationship (enterprise -> 
 
 ```
 gateway
-├── config
+├── resources
 │   └── edge.json             # Config that is shared across projects
 └── payments                  # ---- Project ----
-    ├── config
+    ├── resources
     │   └── edge.json         # Config that is shared across proxies in project
     ├── proxyname1
     │   └── apiproxy
@@ -39,14 +39,14 @@ gateway
 
 ### Further organization for even larger config files
 
-When an Apigee instance has several environments, the edge.json can get longer. In such cases edge.json can be further broken down to individual files for each config type. This feature is available from release 1.1.3.
+When an Apigee instance has several environments edge.json can get longer. In such cases edge.json can be further broken down to individual files for each config type. This feature is available from release 1.1.3 of the config plugin.
 
-Given below is a sample folder structure that uses env names from Apigee org. (Note: the support for env_edge.json is a proposed feature and the plugin will support it in the future).
+Given below is a sample folder structure reflecting the broken down structure for config files.
 
 ```
 gateway
 ├── api-project-1                    # ---- Project 1 ----
-│   ├── api-1                        # ----  APIs   ----
+│   ├── api-1                        # ----    APIs   ----
 │   │   └── apiproxy
 │   │       ├── config.json
 │   │       ├── policies
